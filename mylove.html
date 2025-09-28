@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наше время вместе</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0a0a1a;
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .container {
+            z-index: 10;
+            max-width: 800px;
+            padding: 20px;
+            background-color: rgba(20, 20, 50, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.6);
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+            width: 90%;
+        }
+
+        h1 {
+            color: #ff66b3;
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px rgba(255, 102, 179, 0.8);
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .date {
+            font-size: 1.2em;
+            color: #d0a0ff;
+            margin: 15px 0;
+            text-shadow: 0 0 8px rgba(208, 160, 255, 0.6);
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+        }
+
+        #timer {
+            font-size: 1.6em;
+            line-height: 1.5;
+            margin: 25px 0;
+            color: #ff66b3;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 2s ease-in-out infinite;
+            text-shadow: 0 0 10px #ff66b3, 0 0 20px #ff66b3, 0 0 30px #ff66b3;
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(45deg, #ff66b3, #ff99cc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            transition: all 0.5s ease;
+        }
+
+        .message {
+            font-size: 1.1em;
+            color: #f8d7ff;
+            margin-top: 15px;
+            text-shadow: 0 0 5px rgba(248, 215, 255, 0.6);
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.7;
+            max-width: 600px;
+            text-align: center;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @keyframes fadeIn {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .shooting-star {
+            position: absolute;
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(to right, 
+                rgba(255, 255, 255, 0) 0%, 
+                var(--color) 50%, 
+                rgba(255, 255, 255, 0) 100%);
+            transform: rotate(var(--angle));
+            animation: shoot var(--speed) linear infinite;
+            animation-delay: var(--delay);
+            opacity: 0;
+            z-index: 2;
+            filter: drop-shadow(0 0 5px var(--color));
+        }
+
+        .shooting-star::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--color);
+            border-radius: 50%;
+            top: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px 3px var(--color);
+        }
+
+        @keyframes shoot {
+            0% {
+                opacity: 0;
+                transform: rotate(var(--angle)) translateX(0) translateY(0);
+            }
+            10% {
+                opacity: 1;
+            }
+            70% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: rotate(var(--angle)) translateX(var(--x)) translateY(var(--y));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+                width: 85%;
+            }
+
+            h1 {
+                font-size: 2em;
+                margin-bottom: 10px;
+            }
+
+            .date {
+                font-size: 1em;
+                margin: 10px 0;
+            }
+
+            #timer {
+                font-size: 1.2em;
+                margin: 20px 0;
+                min-height: 100px;
+            }
+
+            .message {
+                font-size: 0.9em;
+                margin-top: 10px;
+                line-height: 1.6;
+                gap: 6px;
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    <div class="container">
+        <h1>Наше время вместе <span class="heart">♥</span></h1>
+        <div class="date" id="startDate">Начало: 05 июля 2025, 20:40:05</div>
+        <div id="timer">0 лет 0 месяцев 0 дней 0 часов 0 минут 0 секунд</div>
+        <div class="message">
+            <span>Я счастлив, что ты появилась в моей жизни, словно яркая звезда.</span>
+            <span>Мы — маленькая, но крепкая семья.</span>
+            <span>Радость наполняет меня, когда я провожу с тобой время.</span>
+            <span>Ты — самое дорогое и близкое, что у меня есть.</span>
+        </div>
+    </div>
+
+    <script>
+        const starColors = [
+            "#ff66b3", "#66b3ff", "#ffcc66", "#ff6666", "#b366ff"
+        ];
+
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            
+            for (let i = 0; i < 300; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = `${Math.random() * 3}px`;
+                star.style.height = star.style.width;
+                star.style.left = `${Math.random() * 100}vw`;
+                star.style.top = `${Math.random() * 100}vh`;
+                star.style.setProperty('--duration', `${2 + Math.random() * 5}s`);
+                starsContainer.appendChild(star);
+            }
+
+            for (let i = 0; i < 15; i++) {
+                createShootingStar(starsContainer);
+            }
+
+            setInterval(() => {
+                createShootingStar(starsContainer);
+            }, 3000);
+        }
+
+        function createShootingStar(container) {
+            const star = document.createElement('div');
+            star.className = 'shooting-star';
+            
+            const angle = -30 + Math.random() * 120;
+            const x = Math.random() * 100;
+            const y = Math.random() * 100;
+            const distance = 200 + Math.random() * 300;
+            const speed = 2 + Math.random() * 3;
+            const delay = Math.random() * 10;
+            const color = starColors[Math.floor(Math.random() * starColors.length)];
+            
+            star.style.left = `${x}vw`;
+            star.style.top = `${y}vh`;
+            star.style.setProperty('--angle', `${angle}deg`);
+            star.style.setProperty('--x', `${distance * Math.cos(angle * Math.PI / 180)}px`);
+            star.style.setProperty('--y', `${distance * Math.sin(angle * Math.PI / 180)}px`);
+            star.style.setProperty('--speed', `${speed}s`);
+            star.style.setProperty('--delay', `${delay}s`);
+            star.style.setProperty('--color', color);
+            
+            container.appendChild(star);
+            
+            setTimeout(() => {
+                star.remove();
+            }, speed * 1000);
+        }
+
+        const startDate = new Date('2025-07-05T20:40:05+02:00');
+        const timerDisplay = document.getElementById('timer');
+
+        function updateTimer() {
+            const now = new Date();
+            let diff = now - startDate;
+
+            const years = Math.floor(diff / (1000 * 60 * 60 * 24 * 365.25));
+            diff -= years * (1000 * 60 * 60 * 24 * 365.25);
+            const months = Math.floor(diff / (1000 * 60 * 60 * 24 * 30.42));
+            diff -= months * (1000 * 60 * 60 * 24 * 30.42);
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            diff -= days * (1000 * 60 * 60 * 24);
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            diff -= hours * (1000 * 60 * 60);
+            const minutes = Math.floor(diff / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            timerDisplay.textContent = `${years} лет ${months} месяцев ${days} дней ${hours} часов ${minutes} минут ${seconds} секунд`;
+        }
+
+        window.onload = function() {
+            createStars();
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        };
+    </script>
+</body>
+</html>
